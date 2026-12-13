@@ -1,59 +1,92 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AchieveHub - Secure Achievement Tracker
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Installation
 
-## About Laravel
+Open PowerShell inside the project folder and run:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+```powershell
+composer install
+npm ci
+Copy-Item .env.example .env
+php artisan key:generate
+New-Item -Itemtype File -Path database/database.sqlite
+php artisan migrate
+npm run build 
+herd link achievehub
+herd secure achievehub
+```
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Open https://achievehub.test in your browser. 
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Software Requirements
 
-## Learning Laravel
+- PHP 8.5.13
+- Composer 2.11.3
+- Node.js 26.15.0
+- NPM 11.21.0
+- Laravel Herd 2.4.0
+- Laravel Framework 12.77.0
+- SQLite
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+These are the versions used during development and testing.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Testing
 
-## Laravel Sponsors
+Create a separate testing environment:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```powershell
+Copy-Item .env.example .env.testing
+php artisan key:generate --env=testing
+```
 
-### Premium Partners
+Run automated tests:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```powershell
+php artisan test
+```
 
-## Contributing
+Run static code analysis:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```powershell
+.\vendor\bin\psalm.bat --no-cache
+```
 
-## Code of Conduct
+Run taint analysis:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+.\vendor\bin\psalm.bat --taint-analysis --no-cache
+```
 
-## Security Vulnerabilities
+Run dependency security checks:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+composer audit
+npm audit
+```
 
-## License
+## Security Features
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Minimum password length of 15 characters.
+- Prevention of current and previous five password reuse.
+- Secure password hashing.
+- Login rate limiting.
+- Encrypted sessions and a 30-minute session timeout.
+- Secure, HttpOnly and SameSite session cookies.
+- HTTPS encryption.
+- HTTP security headers, including CSP and HSTS.
+- SQL injection protection through Laravel Eloquent.
+- Cross-Site Scripting (XSS) protection.
+- Insecure Direct Object Reference (IDOR) protection.
+- Cross-Site Request Forgery (CSRF) protection.
+- Server-side input validation.
+- Automated security testing.
+- Dependency vulnerability scanning.
+
+## Known Limitations
+
+- Some static analysis findings remain in Psalm.
+- PHP and Nginx security configurations must be applied locally.
+- Full authenticated OWASP ZAP active scan coverage was not verified.
+- HTTPS requires a configured and trusted local certificate. 
+- Password reset emails are written to local logs for development purposes. 
+- Fresh installation instructions have not been independently verified.
