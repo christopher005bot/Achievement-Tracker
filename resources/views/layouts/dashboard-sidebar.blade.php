@@ -17,7 +17,7 @@
             <span>My Achievements</span>
         </a>
 
-        <a class="sidebar-link" href="{{ route('dashboard') }}#goals">
+        <a @class(['sidebar-link', 'is-active' => request()->routeIs('goals.*')]) href="{{ route('goals.index') }}" @if (request()->routeIs('goals.*')) aria-current="page" @endif>
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg>
             <span>My Goals</span>
         </a>

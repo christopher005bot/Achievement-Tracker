@@ -41,29 +41,38 @@
 
             <article class="dashboard-stat-card">
                 <span class="stat-icon stat-icon-cyan" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path><path d="M21 12a9 9 0 1 1-2.6-6.4"></path></svg>
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
                 </span>
-                <p>Completed goals</p>
-                <strong class="stat-unavailable">—</strong>
-                <span class="stat-caption">Goal tracking isn’t set up yet</span>
+                <p>Total goals</p>
+                <strong>{{ number_format($totalGoals) }}</strong>
+                <span class="stat-caption">Across all categories</span>
             </article>
 
             <article class="dashboard-stat-card">
                 <span class="stat-icon stat-icon-blue" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                    <svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 4-4 3 2 5-6"></path></svg>
                 </span>
                 <p>Active goals</p>
-                <strong class="stat-unavailable">—</strong>
-                <span class="stat-caption">Goal tracking isn’t set up yet</span>
+                <strong>{{ number_format($activeGoals) }}</strong>
+                <span class="stat-caption">Still in progress</span>
             </article>
 
             <article class="dashboard-stat-card">
-                <span class="stat-icon stat-icon-orange" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"></path><path d="M7 6H4v2a4 4 0 0 0 4 4"></path><path d="M17 6h3v2a4 4 0 0 1-4 4"></path></svg>
+                <span class="stat-icon stat-icon-purple" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></svg>
                 </span>
-                <p>Current streak</p>
-                <strong class="stat-unavailable">—</strong>
-                <span class="stat-caption">Streak tracking isn’t available yet</span>
+                <p>Completed goals</p>
+                <strong>{{ number_format($completedGoals) }}</strong>
+                <span class="stat-caption">Goals reached</span>
+            </article>
+
+            <article class="dashboard-stat-card">
+                <span class="stat-icon stat-icon-blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 4-4 3 2 5-6"></path></svg>
+                </span>
+                <p>Goal completion</p>
+                <strong>{{ $goalCompletionPercentage }}%</strong>
+                <span class="stat-caption">Average progress across goals</span>
             </article>
         </section>
 
@@ -119,16 +128,39 @@
                         <p class="dashboard-eyebrow">KEEP MOVING</p>
                         <h2 id="goals-heading">Goals &amp; progress</h2>
                     </div>
-                    <span class="coming-soon-badge">Not set up</span>
+                    <a class="achievement-text-link" href="{{ route('goals.index') }}">View all</a>
                 </header>
 
-                <div class="dashboard-empty-state goals-empty-state" id="progress" role="status">
-                    <span class="empty-state-icon empty-state-icon-cyan" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 4-4 3 2 5-6"></path></svg>
-                    </span>
-                    <h3>Your goals will live here</h3>
-                    <p>Goal tracking isn’t available yet, so there’s no progress to show.</p>
-                </div>
+                @if ($goals->isEmpty())
+                    <div class="dashboard-empty-state goals-empty-state" id="progress" role="status">
+                        <span class="empty-state-icon empty-state-icon-cyan" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 4-4 3 2 5-6"></path></svg>
+                        </span>
+                        <h3>Your goals will live here</h3>
+                        <p>Create a goal to start tracking your progress.</p>
+                        <a class="achievement-text-link" href="{{ route('goals.create') }}">Add your first goal</a>
+                    </div>
+                @else
+                    <div class="dashboard-goal-list" id="progress">
+                        @foreach ($goals as $goal)
+                            <article class="dashboard-goal-item">
+                                <div class="dashboard-goal-heading">
+                                    <a href="{{ route('goals.show', $goal) }}">{{ $goal->title }}</a>
+                                    <span class="goal-status-badge goal-status-{{ $goal->status }}">{{ ucfirst($goal->status) }}</span>
+                                </div>
+                                <div class="dashboard-goal-progress" role="progressbar" aria-label="Progress for {{ $goal->title }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $goal->progress }}">
+                                    <span style="width: {{ $goal->progress }}%"></span>
+                                </div>
+                                <div class="dashboard-goal-meta">
+                                    <span>{{ $goal->progress }}% complete</span>
+                                    @if ($goal->deadline)
+                                        <span>Due {{ $goal->deadline->format('M j') }}</span>
+                                    @endif
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
             </section>
         </div>
     </div>

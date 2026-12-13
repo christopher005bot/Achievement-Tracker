@@ -26,7 +26,7 @@ test('authenticated user sees only their achievements on the dashboard', functio
         ->assertSeeText('Leadership')
         ->assertDontSeeText('Another user achievement')
         ->assertSeeText('Goals & progress')
-        ->assertSeeText('Goal tracking isn’t set up yet');
+        ->assertSeeText('Create a goal to start tracking your progress.');
 });
 
 test('dashboard displays empty states when the user has no achievements', function () {
@@ -37,6 +37,31 @@ test('dashboard displays empty states when the user has no achievements', functi
         ->assertOk()
         ->assertSeeText('Your next milestone starts here')
         ->assertSeeText('Your goals will live here');
+});
+
+test('dashboard shows real goal statistics and average progress', function () {
+    $user = User::factory()->create();
+
+    $user->goals()->create([
+        'title' => 'Read more',
+        'category' => 'Learning',
+        'progress' => 25,
+    ]);
+    $user->goals()->create([
+        'title' => 'Finish a course',
+        'category' => 'Learning',
+        'progress' => 100,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertSeeText('Total goals')
+        ->assertSeeText('Active goals')
+        ->assertSeeText('Completed goals')
+        ->assertSeeText('Goal completion')
+        ->assertSeeText('63%')
+        ->assertSeeText('Finish a course');
 });
 
 test('guests are redirected away from the dashboard', function () {
