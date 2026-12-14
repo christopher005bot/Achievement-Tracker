@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 test('profile page is displayed', function () {
     $user = User::factory()->create();
@@ -82,4 +83,23 @@ test('correct password must be provided to delete account', function () {
         ->assertRedirect('/profile');
 
     $this->assertNotNull($user->fresh());
+});
+
+test('deleting a user cascades to their password history', function () {
+    $password = 'SecureDeletePassword2026!';
+    $user = User::factory()->create(['password' => $password]);
+    $now = now();
+
+    DB::table('password_histories')->insert([
+        'user_id' => $user->id,
+        'password' => $user->getAuthPassword(),
+        'created_at' => $now,
+        'updated_at' => $now,
+    ]);
+
+    $this->actingAs($user)
+        ->delete('/profile', ['password' => $password])
+        ->assertRedirect('/');
+
+    $this->assertDatabaseMissing('password_histories', ['user_id' => $user->id]);
 });
