@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Controllers\AchievementController;
+use App\Http\Controllers\CsrfLabController;
 use App\Http\Controllers\GoalController;
+use App\Http\Controllers\IdorLabController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SqlInjectionLabController;
+use App\Http\Controllers\SsrfLabController;
 use App\Http\Controllers\XssLabController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +46,19 @@ Route::middleware('auth')->group(function () {
         ->name('lab.sql-injection');
     Route::get('/lab/xss', XssLabController::class)
         ->name('lab.xss');
+    Route::get('/lab/idor', [IdorLabController::class, 'index'])
+        ->name('lab.idor');
+    Route::get('/lab/idor/secure/{recordId}', [IdorLabController::class, 'secure'])
+        ->whereNumber('recordId')
+        ->name('lab.idor.secure');
+    Route::get('/lab/csrf', [CsrfLabController::class, 'index'])
+        ->name('lab.csrf');
+    Route::post('/lab/csrf/submit', [CsrfLabController::class, 'submit'])
+        ->name('lab.csrf.submit');
+    Route::get('/lab/ssrf', [SsrfLabController::class, 'index'])
+        ->name('lab.ssrf');
+    Route::post('/lab/ssrf/compare', [SsrfLabController::class, 'compare'])
+        ->name('lab.ssrf.compare');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
