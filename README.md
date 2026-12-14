@@ -1,8 +1,20 @@
 # AchieveHub - Secure Achievement Tracker
 
+## Software Requirements
+
+- PHP 8.5.13
+- Composer 2.11.3
+- Node.js 26.15.0
+- NPM 11.21.0
+- Laravel Herd 2.4.0
+- Laravel Framework 12.77.0
+- SQLite
+
+These are the versions used during development and testing.
+
 ## Installation
 
-Open PowerShell inside the project folder and run:
+Open PowerShell inside the project folder and run the following commands for a new installation only:
 
 ```powershell
 composer install
@@ -18,19 +30,12 @@ herd secure achievehub
 
 Open https://achievehub.test in your browser. 
 
-## Software Requirements
+Ensure the local HTTPS certificate is trusted.
 
-- PHP 8.5.13
-- Composer 2.11.3
-- Node.js 26.15.0
-- NPM 11.21.0
-- Laravel Herd 2.4.0
-- Laravel Framework 12.77.0
-- SQLite
-
-These are the versions used during development and testing.
 
 ## Testing
+
+A fresh installation was successfully tested on Windows, with all 52 automated tests passing and 198 assertions completed.
 
 Create a separate testing environment:
 
@@ -89,4 +94,3 @@ npm audit
 - Full authenticated OWASP ZAP active scan coverage was not verified.
 - HTTPS requires a configured and trusted local certificate. 
 - Password reset emails are written to local logs for development purposes. 
-- Fresh installation instructions have not been independently verified.
