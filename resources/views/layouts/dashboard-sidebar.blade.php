@@ -27,6 +27,13 @@
             <span>Progress</span>
         </a>
 
+        @if (app()->environment('local'))
+            <a @class(['sidebar-link', 'is-active' => request()->routeIs('lab.*')]) href="{{ route('lab.sql-injection') }}" @if (request()->routeIs('lab.*')) aria-current="page" @endif>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3"></path><path d="M16 9l4 3-4 3"></path><path d="M14 5l-4 14"></path></svg>
+                <span>SQLi Lab</span>
+            </a>
+        @endif
+
         <a class="sidebar-link" href="{{ route('profile.edit') }}">
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
             <span>Settings</span>
