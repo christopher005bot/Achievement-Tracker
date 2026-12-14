@@ -28,9 +28,13 @@
         </a>
 
         @if (app()->environment('local'))
-            <a @class(['sidebar-link', 'is-active' => request()->routeIs('lab.*')]) href="{{ route('lab.sql-injection') }}" @if (request()->routeIs('lab.*')) aria-current="page" @endif>
+            <a @class(['sidebar-link', 'is-active' => request()->routeIs('lab.sql-injection')]) href="{{ route('lab.sql-injection') }}" @if (request()->routeIs('lab.sql-injection')) aria-current="page" @endif>
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3"></path><path d="M16 9l4 3-4 3"></path><path d="M14 5l-4 14"></path></svg>
                 <span>SQLi Lab</span>
+            </a>
+            <a @class(['sidebar-link', 'is-active' => request()->routeIs('lab.xss')]) href="{{ route('lab.xss') }}" @if (request()->routeIs('lab.xss')) aria-current="page" @endif>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v2"></path><path d="M12 19v2"></path><path d="m4.2 4.2 1.4 1.4"></path><path d="m18.4 18.4 1.4 1.4"></path><path d="M3 12h2"></path><path d="M19 12h2"></path><path d="m4.2 19.8 1.4-1.4"></path><path d="m18.4 5.6 1.4-1.4"></path><circle cx="12" cy="12" r="5"></circle></svg>
+                <span>XSS Lab</span>
             </a>
         @endif
 

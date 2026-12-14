@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         @php($usesDashboardLayout = request()->routeIs('dashboard') || request()->routeIs('achievements.*') || request()->routeIs('goals.*') || request()->routeIs('lab.*'))
-        <title>{{ $usesDashboardLayout ? (request()->routeIs('dashboard') ? 'Dashboard | AchieveHub' : (request()->routeIs('goals.*') ? 'My Goals | AchieveHub' : (request()->routeIs('lab.*') ? 'SQL Injection Lab | AchieveHub' : 'My Achievements | AchieveHub'))) : config('app.name', 'Laravel') }}</title>
+        <title>{{ $usesDashboardLayout ? (request()->routeIs('dashboard') ? 'Dashboard | AchieveHub' : (request()->routeIs('goals.*') ? 'My Goals | AchieveHub' : (request()->routeIs('lab.xss') ? 'XSS Lab | AchieveHub' : (request()->routeIs('lab.sql-injection') ? 'SQL Injection Lab | AchieveHub' : 'My Achievements | AchieveHub')))) : config('app.name', 'Laravel') }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">

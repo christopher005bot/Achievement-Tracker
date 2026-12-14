@@ -4,6 +4,7 @@ use App\Http\Controllers\AchievementController;
 use App\Http\Controllers\GoalController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SqlInjectionLabController;
+use App\Http\Controllers\XssLabController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -40,6 +41,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('goals', GoalController::class);
     Route::get('/lab/sql-injection', SqlInjectionLabController::class)
         ->name('lab.sql-injection');
+    Route::get('/lab/xss', XssLabController::class)
+        ->name('lab.xss');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
